@@ -52,9 +52,6 @@ export function Navbar() {
                 Get a Quote
               </Button>
             </Link>
-            <Link href="/admin">
-              <Button variant="outline" size="sm">Admin</Button>
-            </Link>
           </nav>
 
           {/* Mobile Menu Toggle */}
