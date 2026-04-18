@@ -13,13 +13,50 @@ const categories = ["All", "Residential", "Commercial", "Industrial", "Infrastru
 export default function ProjectsPage() {
   const [filter, setFilter] = useState("All");
   
+  // Standardized projects mapping to PlaceHolderImages IDs
   const allProjects = [
-    { id: '1', title: 'Skyline Residence', category: 'Residential', image: PlaceHolderImages.find(i => i.id === 'project-1') },
-    { id: '2', title: 'Vertex Office Hub', category: 'Commercial', image: PlaceHolderImages.find(i => i.id === 'project-2') },
-    { id: '3', title: 'Eco Valley Park', category: 'Infrastructure', image: PlaceHolderImages.find(i => i.id === 'project-3') },
-    { id: '4', title: 'Titan Logistics', category: 'Industrial', image: PlaceHolderImages.find(i => i.id === 'project-4') },
-    { id: '5', title: 'Azure Harbor Bridge', category: 'Infrastructure', image: { imageUrl: 'https://picsum.photos/seed/p5/800/600', description: 'Harbor Bridge' } },
-    { id: '6', title: 'The Modern Loft', category: 'Residential', image: { imageUrl: 'https://picsum.photos/seed/p6/800/600', description: 'Modern Loft' } },
+    { 
+      id: 'project-1', 
+      title: 'Skyline Residence', 
+      category: 'Residential', 
+      image: PlaceHolderImages.find(i => i.id === 'project-1'),
+      desc: "A luxury high-rise development in the heart of the city."
+    },
+    { 
+      id: 'project-2', 
+      title: 'Vertex Office Hub', 
+      category: 'Commercial', 
+      image: PlaceHolderImages.find(i => i.id === 'project-2'),
+      desc: "Modern office environments designed for connectivity."
+    },
+    { 
+      id: 'project-3', 
+      title: 'Eco Valley Park', 
+      category: 'Infrastructure', 
+      image: PlaceHolderImages.find(i => i.id === 'project-3'),
+      desc: "Sustainable public infrastructure for a greener tomorrow."
+    },
+    { 
+      id: 'project-4', 
+      title: 'Titan Logistics', 
+      category: 'Industrial', 
+      image: PlaceHolderImages.find(i => i.id === 'project-4'),
+      desc: "Advanced industrial facilities built for scale."
+    },
+    { 
+      id: 'bridge-1', 
+      title: 'Azure Harbor Bridge', 
+      category: 'Infrastructure', 
+      image: { imageUrl: 'https://picsum.photos/seed/p5/800/600', description: 'Harbor Bridge' },
+      desc: "Iconic suspension bridge connecting major urban hubs."
+    },
+    { 
+      id: 'loft-1', 
+      title: 'The Modern Loft', 
+      category: 'Residential', 
+      image: { imageUrl: 'https://picsum.photos/seed/p6/800/600', description: 'Modern Loft' },
+      desc: "Industrial-style living with contemporary finishes."
+    },
   ];
 
   const filteredProjects = filter === "All" 
@@ -81,7 +118,7 @@ export default function ProjectsPage() {
                 <div>
                   <h3 className="text-2xl font-bold text-primary mb-3">{project.title}</h3>
                   <p className="text-muted-foreground mb-6 line-clamp-2">
-                    A testament to modern engineering and sustainable architectural practices, built to exceed industry standards.
+                    {project.desc || "A testament to modern engineering and sustainable architectural practices."}
                   </p>
                 </div>
                 <Link href={`/projects/${project.id}`}>
