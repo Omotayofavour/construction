@@ -1,0 +1,71 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Modern skyscraper under construction",
+      "imageUrl": "https://picsum.photos/seed/101/1920/1080",
+      "imageHint": "skyscraper construction"
+    },
+    {
+      "id": "project-1",
+      "description": "Luxury Residential Complex",
+      "imageUrl": "https://picsum.photos/seed/102/800/600",
+      "imageHint": "modern apartment"
+    },
+    {
+      "id": "project-2",
+      "description": "Corporate Office Plaza",
+      "imageUrl": "https://picsum.photos/seed/103/800/600",
+      "imageHint": "office building"
+    },
+    {
+      "id": "project-3",
+      "description": "Sustainable Eco-Park",
+      "imageUrl": "https://picsum.photos/seed/104/800/600",
+      "imageHint": "modern park"
+    },
+    {
+      "id": "project-4",
+      "description": "Industrial Logistics Hub",
+      "imageUrl": "https://picsum.photos/seed/105/800/600",
+      "imageHint": "warehouse industrial"
+    },
+    {
+      "id": "service-res",
+      "description": "Residential Construction",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "home construction"
+    },
+    {
+      "id": "service-comm",
+      "description": "Commercial Construction",
+      "imageUrl": "https://picsum.photos/seed/107/600/400",
+      "imageHint": "commercial building"
+    },
+    {
+      "id": "service-infra",
+      "description": "Infrastructure Development",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "bridge road"
+    },
+    {
+      "id": "team-1",
+      "description": "CEO & Founder",
+      "imageUrl": "https://picsum.photos/seed/109/400/400",
+      "imageHint": "executive man"
+    },
+    {
+      "id": "team-2",
+      "description": "Lead Architect",
+      "imageUrl": "https://picsum.photos/seed/110/400/400",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "team-3",
+      "description": "Project Manager",
+      "imageUrl": "https://picsum.photos/seed/111/400/400",
+      "imageHint": "engineer man"
+    }
+  ]
+}
