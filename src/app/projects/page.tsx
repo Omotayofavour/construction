@@ -5,7 +5,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const categories = ["All", "Residential", "Commercial", "Industrial", "Infrastructure"];
@@ -99,7 +98,11 @@ export default function ProjectsPage() {
       <section className="container mx-auto px-4 mt-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredProjects.map((project) => (
-            <div key={project.id} className="group flex flex-col bg-white rounded-3xl overflow-hidden border border-border hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+            <Link 
+              key={project.id} 
+              href={`/projects/${project.id}`}
+              className="group flex flex-col bg-white rounded-3xl overflow-hidden border border-border hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+            >
               <div className="relative h-64 overflow-hidden">
                 <Image
                   src={project.image?.imageUrl || "https://picsum.photos/seed/def/800/600"}
@@ -116,18 +119,16 @@ export default function ProjectsPage() {
               </div>
               <div className="p-8 flex-grow flex flex-col justify-between">
                 <div>
-                  <h3 className="text-2xl font-bold text-primary mb-3">{project.title}</h3>
+                  <h3 className="text-2xl font-bold text-primary mb-3 group-hover:text-accent transition-colors">{project.title}</h3>
                   <p className="text-muted-foreground mb-6 line-clamp-2">
                     {project.desc || "A testament to modern engineering and sustainable architectural practices."}
                   </p>
                 </div>
-                <Link href={`/projects/${project.id}`}>
-                  <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-white transition-colors border-primary/20 text-primary">
-                    View Project Details
-                  </Button>
-                </Link>
+                <div className="text-primary font-bold text-sm inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                  Explore Project Details →
+                </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
