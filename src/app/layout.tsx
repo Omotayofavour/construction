@@ -8,6 +8,9 @@ import { Toaster } from '@/components/ui/toaster';
 export const metadata: Metadata = {
   title: 'ModernBuild Connect | Excellence in Construction',
   description: 'Leading construction company providing innovative residential, commercial, and infrastructure solutions.',
+  icons: {
+    icon: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2250%22 text-anchor=%22middle%22 dominant-baseline=%22central%22 font-size=%2280%22 fill=%22%232276BD%22 font-family=%22sans-serif%22 font-weight=%22bold%22>M</text></svg>',
+  },
 };
 
 export default function RootLayout({
