@@ -1,30 +1,82 @@
 
+"use client";
+
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Building2, HardHat, Ruler, ShieldCheck } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+
+const stats = [
+  { label: "Projects Completed", value: 250, suffix: "+", icon: Building2 },
+  { label: "Expert Workers", value: 120, suffix: "+", icon: HardHat },
+  { label: "Design Awards", value: 15, suffix: "", icon: Ruler },
+  { label: "Safety Rating", value: 100, suffix: "%", icon: ShieldCheck },
+];
+
+const heroSlides = [
+  { url: "https://picsum.photos/seed/hero1/1920/1080", hint: "modern skyscraper" },
+  { url: "https://picsum.photos/seed/hero2/1920/1080", hint: "construction crane" },
+  { url: "https://picsum.photos/seed/hero3/1920/1080", hint: "architectural design" },
+];
+
+function CountUp({ end, suffix, duration = 2000 }: { end: number; suffix: string; duration?: number }) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    let startTime: number | null = null;
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      setCount(Math.floor(progress * end));
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }, [end, duration]);
+
+  return <span>{count}{suffix}</span>;
+}
 
 export default function Home() {
-  const heroImage = PlaceHolderImages.find(img => img.id === "hero-bg");
+  const [currentSlide, setCurrentSlide] = useState(0);
   const featuredProjects = PlaceHolderImages.filter(img => img.id.startsWith("project-")).slice(0, 3);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
+      {/* Hero Section with Slideshow */}
       <section className="relative h-[90vh] flex items-center justify-center overflow-hidden">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            fill
-            className="object-cover"
-            priority
-            data-ai-hint={heroImage.imageHint}
-          />
-        )}
-        <div className="absolute inset-0 bg-primary/40 backdrop-brightness-75" />
+        {heroSlides.map((slide, index) => (
+          <div
+            key={index}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+              index === currentSlide ? "opacity-100" : "opacity-0"
+            )}
+          >
+            <Image
+              src={slide.url}
+              alt="Construction site"
+              fill
+              className="object-cover"
+              priority={index === 0}
+              data-ai-hint={slide.hint}
+            />
+            <div className="absolute inset-0 bg-primary/40 backdrop-brightness-75" />
+          </div>
+        ))}
+        
         <div className="container relative z-10 px-4 text-center">
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
             Constructing Your <br />
@@ -46,21 +98,32 @@ export default function Home() {
             </Link>
           </div>
         </div>
+        
+        {/* Slide Indicators */}
+        <div className="absolute bottom-8 left-0 right-0 flex justify-center gap-2 z-20">
+          {heroSlides.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrentSlide(i)}
+              className={cn(
+                "h-2 w-8 rounded-full transition-all",
+                i === currentSlide ? "bg-accent" : "bg-white/30"
+              )}
+            />
+          ))}
+        </div>
       </section>
 
-      {/* Features/Stats Section */}
+      {/* Features/Stats Section with Animated Counters */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { label: "Projects Completed", value: "250+", icon: Building2 },
-              { label: "Expert Workers", value: "120+", icon: HardHat },
-              { label: "Design Awards", value: "15", icon: Ruler },
-              { label: "Safety Rating", value: "100%", icon: ShieldCheck },
-            ].map((stat, i) => (
+            {stats.map((stat, i) => (
               <div key={i} className="flex flex-col items-center text-center p-6 rounded-2xl bg-background/50 border border-border/50">
                 <stat.icon className="h-8 w-8 text-accent mb-4" />
-                <span className="text-3xl font-bold font-headline text-primary mb-1">{stat.value}</span>
+                <span className="text-3xl font-bold font-headline text-primary mb-1">
+                  <CountUp end={stat.value} suffix={stat.suffix} />
+                </span>
                 <span className="text-sm text-muted-foreground uppercase tracking-widest font-medium">{stat.label}</span>
               </div>
             ))}
@@ -110,9 +173,18 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Projects Showcase Preview */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
+      {/* Projects Showcase Preview with Background Image */}
+      <section className="py-32 relative">
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src="https://picsum.photos/seed/portfolio-bg/1920/1080"
+            alt="Portfolio Background"
+            fill
+            className="object-cover opacity-10 grayscale"
+            data-ai-hint="architectural blueprint"
+          />
+        </div>
+        <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-accent font-bold uppercase tracking-widest text-sm mb-4">Portfolio</h2>
             <h3 className="text-4xl md:text-5xl font-bold font-headline text-primary">
@@ -132,12 +204,7 @@ export default function Home() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
                   <h4 className="text-2xl font-bold text-white mb-2">{project.description}</h4>
-                  <p className="text-white/80 mb-4">Excellence in architectural engineering and design.</p>
-                  <Link href={`/projects/${project.id}`}>
-                    <Button variant="secondary" size="sm" className="bg-accent hover:bg-accent/90 border-none">
-                      View Details
-                    </Button>
-                  </Link>
+                  <p className="text-white/80">Excellence in architectural engineering and design.</p>
                 </div>
               </div>
             ))}
